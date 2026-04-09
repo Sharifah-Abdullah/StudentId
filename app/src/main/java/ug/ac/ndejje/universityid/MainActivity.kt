@@ -3,24 +3,34 @@ package ug.ac.ndejje.universityid
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.draw.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.*
-import androidx.compose.ui.text.font.*
-import androidx.compose.ui.unit.*
-import com.google.zxing.*
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.MultiFormatWriter
+import com.google.zxing.WriterException
 import com.google.zxing.common.BitMatrix
 
 class MainActivity : ComponentActivity() {
@@ -90,7 +100,7 @@ fun NduStudentIDCard() {
                     contentDescription = null,
                     modifier = Modifier
                         .size(170.dp)
-                        .offset(x = 50.dp, y = -10.dp)
+                        .offset(x = 50.dp, y = (-10).dp)
                 )
             }
 
@@ -106,7 +116,7 @@ fun NduStudentIDCard() {
                             .padding(start = 20.dp)
                             .width(73.dp)
                             .height(85.dp)
-                            .offset(y = (10).dp,x = (-1).dp)
+                            .offset(y = 10.dp, x = (-1).dp)
                             .align(Alignment.TopStart),
                         contentAlignment = Alignment.Center
                     ) {
@@ -116,7 +126,7 @@ fun NduStudentIDCard() {
                             contentDescription = "NDU Logo",
                             modifier = Modifier
                                 .size(width = 140.dp, height = 160.dp)
-                                .offset(x = (1.5.dp)),
+                                .offset(x = 1.5.dp),
                             contentScale = ContentScale.Crop
                         )
                     }
@@ -199,7 +209,7 @@ fun NduStudentIDCard() {
 
                 // SECTION 4: FOOTER (Divider, Dates, and Barcode)
                 HorizontalDivider(
-                    modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 5.dp, bottom = 3.dp), // Increased top padding to move it slightly down
+                    modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 5.dp, bottom = 3.dp),
                     thickness = 1.dp,
                     color = Color.Black.copy(alpha = 0.3f)
                 )
@@ -275,23 +285,23 @@ fun Barcode(
     modifier: Modifier = Modifier,
     barcodeFormat: BarcodeFormat = BarcodeFormat.CODE_128
 ) {
-    val bitMatrix = remember(text) {
+    val bitMatrix: BitMatrix? = remember(text) {
         try {
             MultiFormatWriter().encode(text, barcodeFormat, 512, 1)
-        } catch (e: Exception) {
+        } catch (_: WriterException) {
             null
         }
     }
 
     Canvas(modifier = modifier) {
         bitMatrix?.let { matrix ->
-            val width = matrix.width
-            val barWidth = size.width / width
-            for (i in 0 until width) {
+            val matrixWidth = matrix.width
+            val barWidth = size.width / matrixWidth.toFloat()
+            for (i in 0 until matrixWidth) {
                 if (matrix.get(i, 0)) {
                     drawRect(
                         color = Color.Black,
-                        topLeft = Offset(i * barWidth, 0f),
+                        topLeft = Offset(i.toFloat() * barWidth, 0f),
                         size = Size(barWidth, size.height)
                     )
                 }
