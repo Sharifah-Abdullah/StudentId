@@ -125,7 +125,7 @@ fun NduStudentIDCard() {
                             painter = painterResource(id = R.drawable.ndu_logo),
                             contentDescription = "NDU Logo",
                             modifier = Modifier
-                                .size(width = 140.dp, height = 160.dp)
+                                .size( 140.dp, 160.dp)
                                 .offset(x = 1.5.dp),
                             contentScale = ContentScale.Crop
                         )
