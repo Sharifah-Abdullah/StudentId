@@ -1,7 +1,5 @@
 package ug.ac.ndejjemy_id
 
-package com.ndejje.my_id
-
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,6 +20,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,15 +33,24 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ndejje.my_id.ui.theme.My_idTheme
+import ug.ac.ndejjemy_id.ui.theme.Ndejjemy_idTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            My_idTheme {
-                StudentIdCard()
+            Ndejjemy_idTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        StudentIdCard()
+                    }
+                }
             }
         }
     }
@@ -53,8 +62,9 @@ fun StudentInfo() {
         modifier = Modifier.padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        val profileImage = painterResource(R.drawable.image_1)
-        val logoImage = painterResource(R.drawable.ndu_logo)
+        // Corrected R references and theme naming
+        val profileImage = painterResource(id = R.drawable.image_1)
+        val logoImage = painterResource(id = R.drawable.ndu_logo)
 
         Box(modifier = Modifier.padding(10.dp)) {
             Image(
@@ -78,13 +88,13 @@ fun StudentInfo() {
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = stringResource(R.string.student_name),
+            text = stringResource(id = R.string.student_name),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = stringResource(R.string.programme).uppercase(),
+            text = stringResource(id = R.string.programme).uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(vertical = 4.dp)
@@ -103,7 +113,7 @@ fun StudentInfo() {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.reg_number),
+                text = stringResource(id = R.string.reg_number),
                 style = MaterialTheme.typography.bodyLarge,
                 fontFamily = FontFamily.Monospace
             )
@@ -130,7 +140,7 @@ fun StudentIdCard() {
 @Preview(showBackground = true)
 @Composable
 fun UniversityPreview() {
-    My_idTheme {
+    Ndejjemy_idTheme {
         StudentIdCard()
     }
 }
